@@ -7,4 +7,19 @@
 .app-shell .app-toast .app-toast-close:hover{background:#edf5fa}
 @keyframes toast-enter{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.app-shell .app-toast{top:calc(76px + env(safe-area-inset-top,0px));right:16px;padding:14px 10px 14px 14px;gap:10px}}
+.app-shell .app-toast.app-toast-compact {
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: min(350px, calc(100% - 56px));
+  padding: 4px 4px 4px 12px;
+  border-inline-start: 3px solid #82b4d1;
+  border-radius: 10px;
+}
+.app-toast-compact .app-toast-content { padding: 4px 0 }
+.app-toast-compact .app-toast-content p { margin: 0; color: var(--ui-ink); line-height: 1.5 }
+.app-shell .app-toast.app-toast-compact .app-toast-close { margin-top: 0 }
+@media(max-width:760px) {
+  .app-shell .app-toast.app-toast-compact { max-width: calc(100% - 32px) }
+}
 @media(prefers-reduced-motion:reduce){.app-shell .app-toast{animation:none}}

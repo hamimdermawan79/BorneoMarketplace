@@ -28,11 +28,106 @@ export function AccountEditor({account,admins,superadmin=false,onClose,onSaved}:
   </section></div>;
 }
 
-export function ManagedBuyerAccounts(){
+export function ManagedBuyerAccounts({onCreated}:{onCreated:()=>Promise<unknown>}){
   const[accounts,setAccounts]=useState<ManagedAccount[]>([]);const[editing,setEditing]=useState<ManagedAccount|null>(null);const[notice,setNotice]=useState('');const[loading,setLoading]=useState(true);
   const load=async()=>{try{setAccounts(await api<ManagedAccount[]>('/accounts'));setNotice('')}catch(reason){setNotice((reason as Error).message)}finally{setLoading(false)}};
   useEffect(()=>{void load()},[]);
-  return <section className="panel managed-account-panel"><div className="panel-heading"><h2>Akun dapur</h2></div>{notice&&<p className="account-error" role="alert">{notice}<button onClick={()=>void load()}>Coba lagi</button></p>}{loading?<p>Memuat akun…</p>:accounts.length===0?<p>Belum ada akun dapur yang dikelola.</p>:<div className="managed-account-list">{accounts.map(a=><article key={a.id}><div><strong>{a.organization||a.name}</strong><span>{a.username} · {a.active?'Aktif':'Nonaktif'}</span><small>{a.phone||'Nomor HP belum diisi'}</small></div><button onClick={()=>setEditing(a)}>Edit akun</button></article>)}</div>}{editing&&<AccountEditor account={editing} onClose={()=>setEditing(null)} onSaved={load}/>}</section>;
+  const [createOpen,setCreateOpen]=useState(false);
+  const [creating,setCreating]=useState(false);
+  const [createError,setCreateError]=useState('');
+  const [created,setCreated]=useState<{username:string;temporaryPassword:string}|null>(null);
+  const createButton=useRef<HTMLButtonElement>(null);
+  const formRef=useRef<HTMLFormElement>(null);
+  const createdNotice=useRef<HTMLDivElement>(null);
+
+  useEffect(()=>{
+    if(createOpen)formRef.current?.querySelector('input')?.focus();
+  },[createOpen]);
+  useEffect(()=>{
+    if(createError)formRef.current?.querySelector<HTMLElement>('[role="alert"]')?.focus();
+  },[createError]);
+  useEffect(()=>{
+    if(created)createdNotice.current?.focus();
+  },[created]);
+
+  function closeForm(){
+    setCreateOpen(false);
+    setCreateError('');
+    createButton.current?.focus();
+  }
+
+  async function createAccount(event:FormEvent<HTMLFormElement>){
+    event.preventDefault();
+    if(creating)return;
+    const fields=new FormData(event.currentTarget);
+    setCreating(true);
+    setCreateError('');
+    try{
+      const result=await api<{username:string;temporaryPassword:string}>('/partners',{
+        method:'POST',
+        body:JSON.stringify({
+          name:fields.get('name'), phone:fields.get('phone'), address:fields.get('address'),
+          username:fields.get('username'), email:fields.get('email'), gmapsUrl:fields.get('gmapsUrl'),
+        }),
+      });
+      setCreated(result);
+      setCreateOpen(false);
+      void load();
+      void onCreated().catch(()=>{});
+    }catch(reason){
+      setCreateError((reason as Error).message);
+    }finally{
+      setCreating(false);
+    }
+  }
+
+  return <section className="panel managed-account-panel partner-directory" aria-labelledby="partner-directory-title">
+    <header className="partner-directory-heading">
+      <h1 id="partner-directory-title">Akun Dapur</h1>
+      <button ref={createButton} type="button" className="primary" disabled={creating} aria-expanded={createOpen}
+        aria-controls={createOpen?'partner-create-form':undefined}
+        onClick={()=>createOpen?closeForm():setCreateOpen(true)}>
+        {createOpen?'Tutup formulir':'Tambah akun'}
+      </button>
+    </header>
+    {createOpen&&<form id="partner-create-form" className="partner-create-form" ref={formRef} onSubmit={createAccount} aria-busy={creating}>
+      <h2>Tambah akun dapur</h2>
+      {createError&&<p className="account-error" role="alert" tabIndex={-1}>{createError}</p>}
+      <fieldset className="account-section" disabled={creating}>
+        <label>Nama dapur <input name="name" required minLength={2} maxLength={120}/></label>
+        <label>Nomor HP <input name="phone" type="tel" required minLength={6} maxLength={30}/></label>
+        <label>Username <input name="username" required minLength={3} maxLength={64} pattern={String.raw`[a-zA-Z0-9][a-zA-Z0-9._\-]*`} autoCapitalize="none" spellCheck={false}/></label>
+        <label>Email (opsional) <input name="email" type="email" maxLength={254}/></label>
+        <label className="account-field-full">Alamat lengkap <textarea name="address" rows={2} required minLength={5} maxLength={300}/></label>
+        <label className="account-field-full">Google Maps (opsional) <input name="gmapsUrl" type="url" placeholder="https://maps.app.goo.gl/…"/></label>
+      </fieldset>
+      <div className="partner-create-actions">
+        <button type="button" disabled={creating} onClick={closeForm}>Batal</button>
+        <button className="primary" disabled={creating}>{creating?'Membuat akun…':'Buat akun mitra'}</button>
+      </div>
+    </form>}
+    {created&&<div className="account-notice partner-created">
+      <div ref={createdNotice} role="status" tabIndex={-1}>
+        <strong>Akun mitra berhasil dibuat</strong>
+        <div>Username <b>{created.username}</b></div>
+        <div>Password awal <code>{created.temporaryPassword}</code></div>
+      </div>
+      <button type="button" onClick={()=>{setCreated(null);createButton.current?.focus()}}>Tutup</button>
+    </div>}
+    {notice&&<div className="account-error partner-list-error"><span role="alert">{notice}</span><button type="button" onClick={()=>void load()}>Coba lagi</button></div>}
+    {loading?<p className="partner-directory-empty" role="status">Memuat akun…</p>:accounts.length===0?(!notice&&<p className="partner-directory-empty">Belum ada akun dapur.</p>):<div className="managed-account-list">
+      {accounts.map(account=>{
+        const name=account.organization||account.name;
+        return <article key={account.id} className="partner-account-row">
+          <div className="partner-account-name"><strong>{name}</strong><span>@{account.username}</span></div>
+          {account.phone&&<span className="partner-account-phone">{account.phone}</span>}
+          <span className={account.active?'partner-account-status is-active':'partner-account-status'}>{account.active?'Aktif':'Nonaktif'}</span>
+          <button type="button" aria-label={`Edit akun ${name}`} onClick={()=>setEditing(account)}>Edit akun</button>
+        </article>;
+      })}
+    </div>}
+    {editing&&<AccountEditor account={editing} onClose={()=>setEditing(null)} onSaved={load}/>}
+  </section>;
 }
 
 export function BuyerSettings({user,onLogout}:{user:User;onLogout:()=>void}){

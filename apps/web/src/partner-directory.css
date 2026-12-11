@@ -1,0 +1,158 @@
+.app-shell.role-admin[data-page="partners"] .workspace > main .partner-directory {
+  max-width: 1040px;
+  margin-inline: auto;
+  padding: clamp(16px, 2.5vw, 28px);
+  border: 1px solid var(--ui-line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.partner-directory-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.app-shell[data-page="partners"] .workspace > main .partner-directory-heading h1 {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  font-size: clamp(18px, 2.5vw, 22px);
+}
+
+.app-shell .partner-directory .managed-account-list .partner-account-row {
+  display: grid;
+  grid-template-columns: minmax(0,1.5fr) minmax(0,1fr) minmax(76px,.6fr) auto;
+  gap: 8px 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--ui-line);
+}
+
+.partner-account-name {
+  grid-column: 1;
+}
+
+.partner-account-phone {
+  grid-column: 2;
+  font-variant-numeric: tabular-nums;
+}
+
+.partner-directory .managed-account-list .partner-account-status {
+  grid-column: 3;
+  justify-self: start;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #edf1f4;
+  color: #526b7d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.partner-directory .managed-account-list .partner-account-status.is-active {
+  background: #e7f5ed;
+  color: #236446;
+}
+
+.partner-account-row > button {
+  grid-column: 4;
+  justify-self: end;
+}
+
+.partner-directory-empty {
+  margin: 0;
+  padding: 20px 0 8px;
+  border-top: 1px solid var(--ui-line);
+  color: var(--ui-muted);
+  font-size: 13px;
+}
+
+.partner-create-form {
+  margin-bottom: 16px;
+  padding: clamp(14px, 2vw, 20px);
+  border: 1px solid var(--ui-line);
+  border-radius: 10px;
+  background: #f6fafc;
+}
+
+.partner-create-form h2 {
+  margin: 0 0 16px;
+  font-size: 16px;
+}
+
+.partner-create-form fieldset {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.partner-create-form .account-error {
+  margin-bottom: 12px;
+}
+
+.partner-create-actions,
+.partner-created,
+.partner-list-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.partner-create-actions {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.partner-created,
+.partner-list-error {
+  justify-content: space-between;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.partner-created > div {
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .app-shell .partner-directory .managed-account-list .partner-account-row {
+    grid-template-columns: minmax(0,1fr) auto;
+    align-items: center;
+  }
+
+  .partner-account-phone {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .partner-directory .managed-account-list .partner-account-status {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .partner-account-row > button {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .partner-create-form fieldset {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .partner-create-actions > button {
+    flex: 1 1 auto;
+  }
+}

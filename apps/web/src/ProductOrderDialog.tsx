@@ -1,5 +1,5 @@
 import {useEffect,useRef,type KeyboardEvent} from 'react';
-import {Minus,Plus,ShoppingCart,X} from 'lucide-react';
+import {Minus,Plus,X} from 'lucide-react';
 import {ProductImage} from './ProductImage';
 import {validOrderQuantity} from './order-input';
 
@@ -20,7 +20,7 @@ export function ProductOrderDialog({product,quantity,onQuantityChange,onAdd,onCl
   onAdd:()=>void; onClose:()=>void;
 }) {
   const dialogRef=useRef<HTMLElement>(null);
-  const quantityRef=useRef<HTMLInputElement>(null);
+  const closeButtonRef=useRef<HTMLButtonElement>(null);
   const closeRef=useRef(onClose);
   closeRef.current=onClose;
   const valid=validOrderQuantity(quantity,product.weighingRequired);
@@ -29,8 +29,7 @@ export function ProductOrderDialog({product,quantity,onQuantityChange,onAdd,onCl
     const previousFocus=document.activeElement instanceof HTMLElement?document.activeElement:null;
     const previousOverflow=document.body.style.overflow;
     document.body.style.overflow='hidden';
-    quantityRef.current?.focus();
-    quantityRef.current?.select();
+    closeButtonRef.current?.focus();
     const escape=(event:globalThis.KeyboardEvent)=>{
       if(event.key==='Escape'){event.preventDefault();closeRef.current();}
     };
@@ -52,23 +51,40 @@ export function ProductOrderDialog({product,quantity,onQuantityChange,onAdd,onCl
   return <div className="modal-backdrop product-order-backdrop" onMouseDown={event=>{if(event.target===event.currentTarget)onClose();}}>
     <section ref={dialogRef} className="modal-card product-order-dialog" role="dialog" aria-modal="true" aria-label={`Pesan produk ${product.name}`} onKeyDown={trapFocus}>
       <header>
-        <ProductImage src={product.image||'/assets/logo/logo.webp'} alt={product.name}/>
-        <div><h2>{product.name}</h2><p>{money(Number(product.salePrice))} / {product.priceUnit}</p><p className="product-order-stock" id="product-order-stock">Tersedia {Number(product.availableStock).toLocaleString('id-ID')} {product.priceUnit}</p></div>
-        <button type="button" className="product-order-close" aria-label="Tutup pesanan produk" onClick={onClose}><X size={18}/></button>
+        <button ref={closeButtonRef} type="button" className="product-order-close" aria-label="Tutup pesanan produk" onClick={onClose}><X size={18}/></button>
+        <div className={`product-order-image${product.image?'':' product-order-image-placeholder'}`}>
+          <ProductImage src={product.image??undefined} alt={product.image?product.name:''} />
+        </div>
+        <div className="product-order-info">
+          <h2>{product.name}</h2>
+          <p className="product-order-price">
+            <strong>{money(Number(product.salePrice))}</strong> <span>/ {product.priceUnit}</span>
+          </p>
+          <p className="product-order-stock" id="product-order-stock">
+            Tersedia {Number(product.availableStock).toLocaleString('id-ID')} {product.priceUnit}
+          </p>
+        </div>
       </header>
       <form onSubmit={event=>{event.preventDefault();if(valid)onAdd();}}>
-        <div className="product-order-quantity">
-          <label htmlFor="product-order-quantity-input">Jumlah <span>({product.orderUnit})</span></label>
-          <div className="product-quantity-controls">
-            <button type="button" aria-label="Kurangi jumlah" disabled={valid&&Number(quantity)<=(product.weighingRequired?1:0.001)} onClick={()=>onQuantityChange(adjustProductQuantity(quantity,-1,product.weighingRequired))}><Minus size={14}/></button>
-            <input ref={quantityRef} id="product-order-quantity-input" type="number" inputMode={product.weighingRequired?'numeric':'decimal'} min={product.weighingRequired?'1':'0.001'} max="1000000" step={product.weighingRequired?'1':'0.001'} required value={quantity} aria-invalid={!valid} aria-describedby="product-order-stock" onChange={event=>onQuantityChange(event.target.value)}/>
-            <button type="button" aria-label="Tambah jumlah" disabled={valid&&Number(quantity)>=1_000_000} onClick={()=>onQuantityChange(adjustProductQuantity(quantity,1,product.weighingRequired))}><Plus size={14}/></button>
+        <div className="product-order-fields">
+          <div className="product-order-quantity">
+            <label htmlFor="product-order-quantity-input">Jumlah <span>{product.orderUnit}</span></label>
+            <div className="product-quantity-controls">
+              <button type="button" aria-label="Kurangi jumlah" disabled={valid&&Number(quantity)<=(product.weighingRequired?1:0.001)} onClick={()=>onQuantityChange(adjustProductQuantity(quantity,-1,product.weighingRequired))}><Minus size={16}/></button>
+              <input id="product-order-quantity-input" type="number" inputMode={product.weighingRequired?'numeric':'decimal'} min={product.weighingRequired?'1':'0.001'} max="1000000" step={product.weighingRequired?'1':'0.001'} required value={quantity} aria-invalid={!valid} aria-describedby="product-order-stock" onChange={event=>onQuantityChange(event.target.value)}/>
+              <button type="button" aria-label="Tambah jumlah" disabled={valid&&Number(quantity)>=1_000_000} onClick={()=>onQuantityChange(adjustProductQuantity(quantity,1,product.weighingRequired))}><Plus size={16}/></button>
+            </div>
           </div>
+          {!valid&&<p className="product-quantity-error" role="status">{product.weighingRequired?'Masukkan jumlah bulat minimal 1.':'Masukkan jumlah positif, maksimal 3 angka desimal.'}</p>}
+          {product.weighingRequired&&<p className="product-order-note">Estimasi {Number(product.estimatedKgPerUnit).toLocaleString('id-ID')} kg/{product.orderUnit}. Harga akhir mengikuti berat aktual.</p>}
         </div>
-        {!valid&&<p className="product-quantity-error" role="status">{product.weighingRequired?'Masukkan jumlah bulat minimal 1.':'Masukkan jumlah positif, maksimal 3 angka desimal.'}</p>}
-        {product.weighingRequired&&<p className="product-order-note">Estimasi {Number(product.estimatedKgPerUnit).toLocaleString('id-ID')} kg/{product.orderUnit}. Harga akhir mengikuti berat aktual.</p>}
-        <div className="product-order-total"><span>{product.weighingRequired?'Estimasi total':'Subtotal'}</span><strong>{total!==null?money(total):'—'}</strong></div>
-        <button className="primary product-order-submit" disabled={!valid}><ShoppingCart size={17}/>Tambah ke keranjang</button>
+        <div className="product-order-footer">
+          <div className="product-order-total">
+            <span>{product.weighingRequired?'Estimasi total':'Subtotal'}</span>
+            <strong>{total!==null?money(total):'—'}</strong>
+          </div>
+          <button type="submit" className="primary product-order-submit" disabled={!valid}>Tambah ke keranjang</button>
+        </div>
       </form>
     </section>
   </div>;

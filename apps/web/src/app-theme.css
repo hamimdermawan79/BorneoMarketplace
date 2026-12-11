@@ -26,6 +26,7 @@
 html:has(.app-shell) { scrollbar-gutter: stable }
 .app-shell {
   --ui-ink: #25465e;
+  --ui-primary-blue: #a4cfe8;
   --ui-muted: #526b7d;
   --ui-line: #d4e4ef;
   --ui-canvas: #eaf3f8;
@@ -84,6 +85,18 @@ html:has(.app-shell) { scrollbar-gutter: stable }
 .app-shell .managed-account-list article { gap: 12px }
 .app-shell .managed-account-list article>div { flex: 1; line-height: 1.5 }
 .app-shell .managed-account-list button { min-height: 44px; padding-inline: 14px }
+.app-shell.role-admin .admin-dashboard-home .heading-actions > button:not(.primary),
+.app-shell.role-admin .managed-account-list article > button {
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .app-shell.role-admin .admin-dashboard-home .heading-actions > button:not(.primary):hover,
+  .app-shell.role-admin .managed-account-list article > button:hover {
+    background: rgba(139, 191, 222, .12);
+  }
+}
 .app-shell .workspace>main .logout-danger {
   display: inline-flex;
   align-items: center;
@@ -152,7 +165,7 @@ html:has(.app-shell) { scrollbar-gutter: stable }
 .app-shell :is(.modal-card,.account-editor) .primary {
   color: #214a65;
   border-color: #95c5df;
-  background: linear-gradient(135deg,#b9dff1,#a4cfe8);
+  background: linear-gradient(135deg,#b9dff1,var(--ui-primary-blue));
   box-shadow: inset 0 1px 0 rgba(255,255,255,.5),0 3px 8px rgba(36,93,124,.08)
 }
 .app-shell .workspace>main :is(.filter-row,.buyer-tabs,.role-switch) {
@@ -721,4 +734,287 @@ html:has(.app-shell) { scrollbar-gutter: stable }
 @media (prefers-reduced-motion:reduce) {
   .app-shell *, .app-shell *::before, .app-shell *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
   .app-shell button:active:not(:disabled) { transform: none }
+}
+
+/* Shared order presentation for dashboard preparation and the admin order list. */
+.app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .admin-kitchen-day {
+  background: #fff;
+  border-radius: 12px;
+}
+
+.app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .admin-kitchen-day > header {
+  padding: 10px 14px;
+  border-radius: 11px 11px 0 0;
+  background: #eff6fa;
+}
+
+.app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .order-card.embedded .source-group {
+  margin-top: 12px;
+}
+
+.app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .order-card.embedded .source-group:first-child {
+  margin-top: 0;
+}
+
+.app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .order-card.embedded .source-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 4px 0;
+  color: var(--blue-dark);
+  letter-spacing: .035em;
+}
+
+.app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .order-card.embedded .source-group h3::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--ui-line);
+}
+
+.app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .order-card.embedded .check-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 6px 0;
+}
+
+.app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .order-card.embedded .check-row > label:first-child {
+  align-items: center;
+  padding-block: 3px;
+}
+
+.app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .order-card.embedded .check-row input[type=checkbox] {
+  margin: 0;
+}
+
+.app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .order-card.embedded .check-row .preparation-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+
+.app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .order-card.embedded .preparation-item :is(strong, b) {
+  display: inline;
+  min-height: 0;
+  line-height: 1.45;
+}
+
+.app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .order-card.embedded .preparation-item b {
+  white-space: normal;
+}
+
+.app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .order-card.embedded .preparation-item small {
+  flex-basis: 100%;
+}
+
+.app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .order-card.embedded .item-weight {
+  align-self: center;
+  margin: 0;
+}
+
+.app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .order-card.embedded .item-weight input {
+  appearance: textfield;
+  border-radius: 8px;
+}
+
+.app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .item-weight input::-webkit-inner-spin-button,
+.app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .item-weight input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .order-card.embedded .item-weight input:focus {
+  border-color: #3c7c9f;
+  outline: 1px solid #3c7c9f;
+  outline-offset: -1px;
+  box-shadow: none;
+}
+
+.app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .order-card.embedded footer {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+  padding-top: 10px;
+}
+
+@media (max-width: 760px) {
+  .app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .order-card.embedded .check-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .order-card.embedded .item-weight {
+    margin-inline-start: 30px;
+  }
+
+  .app-shell.role-admin :is(.preparation-focus,.orders-list-panel) .order-card.embedded .item-weight input {
+    min-height: 44px;
+  }
+}
+
+.app-shell[data-page="orders"] .workspace > main :is(.role-admin .orders-list-panel,.role-buyer .orders-page) {
+  padding: clamp(14px, 2.2vw, 24px);
+  border: 1px solid var(--ui-line);
+  border-radius: 14px;
+  background: #f9fcfe;
+  box-shadow: none;
+}
+
+.app-shell.role-buyer[data-page="orders"] .orders-page > .segmented {
+  margin: 0 0 14px;
+}
+
+.app-shell.role-buyer[data-page="orders"] .orders-page > .segmented button:focus-visible {
+  outline-offset: -2px;
+}
+
+.app-shell.role-buyer .workspace > main :is(.orders-page,.activity-panel) .buyer-order-list {
+  gap: 12px;
+}
+
+.app-shell.role-buyer .workspace > main :is(.orders-page,.activity-panel) .buyer-order-list .buyer-order-card {
+  --buyer-order-accent: color-mix(in srgb, var(--ui-primary-blue) 38%, #00385e);
+  padding: 0;
+  border: 1px solid var(--ui-line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.app-shell.role-buyer .workspace > main :is(.orders-page,.activity-panel) .buyer-order-card > header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 10px 14px;
+  border-radius: 11px 11px 0 0;
+  background: #eff6fa;
+}
+
+.app-shell.role-buyer .buyer-order-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  color: var(--buyer-order-accent);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.app-shell.role-buyer .buyer-order-meta .buyer-order-number {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.app-shell.role-buyer .workspace > main :is(.orders-page,.activity-panel) .buyer-order-card .order-states {
+  margin-inline-start: auto;
+}
+
+.app-shell.role-buyer .workspace > main :is(.orders-page,.activity-panel) .buyer-order-card .order-state,
+.app-shell.role-buyer .workspace > main :is(.orders-page,.activity-panel) .buyer-order-card footer > span {
+  color: var(--buyer-order-accent);
+}
+
+.app-shell.role-buyer .workspace > main :is(.orders-page,.activity-panel) .buyer-order-card .order-state::before {
+  background: var(--ui-primary-blue);
+}
+
+.app-shell.role-buyer .workspace > main :is(.orders-page,.activity-panel) .buyer-order-lines {
+  padding-inline: 14px;
+}
+
+.app-shell.role-buyer .workspace > main :is(.orders-page,.activity-panel) .buyer-order-lines > div {
+  padding: 9px 0;
+  font-size: 13px;
+}
+
+.app-shell.role-buyer .workspace > main :is(.orders-page,.activity-panel) .buyer-order-lines > div:last-child {
+  border-bottom: 0;
+}
+
+.app-shell.role-buyer .workspace > main :is(.orders-page,.activity-panel) .buyer-order-card footer {
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--ui-line);
+  color: var(--ui-ink);
+  font-weight: 600;
+}
+
+.app-shell.role-buyer[data-page="orders"] .orders-page .empty-state {
+  min-height: 96px;
+  padding: 14px;
+  border: 1px dashed var(--ui-line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.app-shell.role-admin .orders-list-panel > .panel-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.app-shell.role-admin .workspace > main .orders-list-panel .filter-row {
+  flex-wrap: wrap;
+  gap: 0 18px;
+  padding-bottom: 3px;
+}
+
+.app-shell.role-admin .workspace > main .orders-list-panel .filter-row button[aria-pressed="true"] {
+  color: var(--blue-dark);
+  font-weight: 700;
+}
+
+.app-shell.role-admin .orders-list-panel .filter-row button:focus-visible {
+  outline-offset: -2px;
+}
+
+.app-shell.role-admin .orders-list-panel .dashboard-empty {
+  min-height: 72px;
+  padding: 12px;
+  border: 1px dashed var(--ui-line);
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .app-shell.role-buyer[data-page="orders"] .orders-page > .segmented {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    overflow: visible;
+  }
+
+  .app-shell.role-buyer[data-page="orders"] .orders-page > .segmented button {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .app-shell.role-buyer .workspace > main :is(.orders-page,.activity-panel) .buyer-order-card .order-states {
+    margin-inline-start: 0;
+  }
+
+  .app-shell.role-admin .workspace > main .orders-list-panel .filter-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px 8px;
+    overflow: visible;
+  }
+
+  .app-shell.role-admin .workspace > main .orders-list-panel .filter-row button {
+    min-width: 0;
+    padding: 4px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    line-height: 1.3;
+  }
 }
