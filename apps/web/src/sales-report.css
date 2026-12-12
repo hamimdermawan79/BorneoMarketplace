@@ -1,0 +1,211 @@
+.sales-report {
+  display: grid;
+  gap: 16px;
+  max-width: 1200px;
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.app-shell .workspace > main .sales-report > .panel {
+  padding: clamp(14px, 2vw, 24px);
+  border: 1px solid var(--ui-line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.sales-report-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 20px;
+}
+
+.sales-report-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.2fr);
+  gap: 12px;
+  flex: 1 1 510px;
+  max-width: 660px;
+  min-width: 0;
+}
+
+.sales-report-filters label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: var(--ui-muted);
+  font-size: 13px;
+}
+
+.sales-report-filters :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--ui-line);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.sales-report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+.app-shell .workspace > main .sales-report-actions button:not(.primary) {
+  background: transparent;
+}
+
+.sales-report-actions button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.sales-report-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 24px;
+  margin-bottom: 16px;
+}
+
+.app-shell[data-page="reports"] .workspace > main .sales-report-heading h1 {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  font-size: clamp(18px, 2vw, 22px);
+}
+
+.sales-report-heading p {
+  margin: 5px 0 0;
+  color: var(--ui-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sales-report-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 0;
+}
+
+.sales-report-summary > div {
+  display: grid;
+  gap: 4px;
+}
+
+.sales-report-summary dt {
+  color: var(--ui-muted);
+  font-size: 12px;
+}
+
+.sales-report-summary dd {
+  margin: 0;
+  color: var(--ui-ink);
+  font-size: 19px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.sales-report-message {
+  margin: 0;
+  padding: 24px 12px;
+  border: 1px solid var(--ui-line);
+  border-radius: 10px;
+  background: #f7fafc;
+  color: var(--ui-muted);
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.sales-report-table {
+  min-width: 0;
+  overflow: auto;
+  border: 1px solid var(--ui-line);
+  border-radius: 10px;
+}
+
+.sales-report-table:focus-visible {
+  outline: 2px solid var(--blue-dark);
+  outline-offset: 3px;
+}
+
+.sales-report-table .report-preview {
+  min-width: 760px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sales-report-table .report-preview :is(th, td) {
+  padding: 10px 12px;
+  border-width: 0 0 1px;
+  text-align: start;
+}
+
+.sales-report-table .report-preview thead th {
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.sales-report-table .report-preview :is(thead th, td):nth-child(n+4) {
+  text-align: end;
+}
+
+.app-shell .workspace > main .sales-report-table .report-source-separator th {
+  background: #f5f9fc;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.sales-report-table .report-preview tbody:not(:last-child) tr:last-child td {
+  border-bottom: 1px solid var(--ui-line);
+}
+
+@media (max-width: 760px) {
+  .sales-report-filters {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .sales-report-actions {
+    margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .sales-report-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sales-report-filters label:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .sales-report-actions {
+    width: 100%;
+  }
+
+  .sales-report-actions button {
+    flex: 1 1 100px;
+    padding-inline: 8px;
+  }
+
+  .sales-report-summary {
+    width: 100%;
+    padding-top: 12px;
+    border-top: 1px solid var(--ui-line);
+  }
+}

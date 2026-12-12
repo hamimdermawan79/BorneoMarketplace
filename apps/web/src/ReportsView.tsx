@@ -17,22 +17,45 @@ export function ReportsView(){
   useEffect(()=>{let current=true;setLoadedQuery('');setError('');if(!valid){setLoading(false);return}setLoading(true);api<Row[]>(`/reports/sales?${query}`).then(data=>{if(current){setRows(data);setLoadedQuery(query)}}).catch(reason=>{if(current)setError(reason.message)}).finally(()=>{if(current)setLoading(false)});return()=>{current=false}},[query,valid]);
   const ready=valid&&!loading&&loadedQuery===query&&!error;
   const get=async(type:'pdf'|'xls',orientation?:'portrait'|'landscape')=>{if(!ready||exporting)return;if(type==='pdf'&&!orientation){setPdfChoice(true);return}setPdfChoice(false);setExporting(true);try{await download(`/reports/sales.${type}?${query}${type==='pdf'?`&orientation=${orientation}`:''}`,`laporan-penjualan-${from}-${to}${type==='pdf'?`-${orientation}`:''}.${type}`)}catch(reason){setError((reason as Error).message)}finally{setExporting(false)}};
-  return <>
+  const period=valid?(from===to?monthLabel(from):`${monthLabel(from)} – ${monthLabel(to)}`):'';
+  const totalSales=rows.reduce((sum,row)=>sum+Number(row.total),0);
+  const orderCount=new Set(rows.map(row=>row.order_no)).size;
+
+  return <div className="sales-report">
     {pdfChoice&&<PdfOrientationDialog onClose={()=>setPdfChoice(false)} onConfirm={orientation=>void get('pdf',orientation)}/>}
-    <header className="page-heading"><h1>Laporan Keuangan</h1></header>
-    <section className="panel">
-      <div className="report-controls">
-        <label>Dari Bulan<input type="month" value={from} onChange={e=>setFrom(e.target.value)}/></label>
-        <label>Sampai Bulan<input type="month" value={to} min={from} onChange={e=>setTo(e.target.value)}/></label>
-        <label>Dapur<select value={kitchenId} onChange={event=>setKitchenId(event.target.value)}><option value="">Semua Dapur</option>{kitchens.map(kitchen=><option value={kitchen.id} key={kitchen.id}>{kitchen.name}</option>)}</select></label>
-        <div><button disabled={!ready||exporting} onClick={()=>get('pdf')}>Unduh PDF</button><button className="primary" disabled={!ready||exporting} onClick={()=>get('xls')}>Unduh Excel</button></div>
+    <section className="panel sales-report-toolbar" aria-label="Filter dan unduh laporan">
+      <div className="sales-report-filters">
+        <label>Dari Bulan<input type="month" value={from} onChange={event=>setFrom(event.target.value)}/></label>
+        <label>Sampai Bulan<input type="month" value={to} min={from} onChange={event=>setTo(event.target.value)}/></label>
+        <label>Dapur
+          <select value={kitchenId} onChange={event=>setKitchenId(event.target.value)}>
+            <option value="">Semua Dapur</option>
+            {kitchens.map(kitchen=><option value={kitchen.id} key={kitchen.id}>{kitchen.name}</option>)}
+          </select>
+        </label>
       </div>
-      {!valid?<p role="alert">Periksa bulan awal dan akhir.</p>:<h2 className="report-period">{from===to?monthLabel(from):`${monthLabel(from)} - ${monthLabel(to)}`}</h2>}
-      {error&&<p className="form-error" role="alert">{error}</p>}
-      {loading?<p role="status">Memuat laporan…</p>:ready&&<>
-        <div className="report-summary"><span>Total Penjualan <strong>Rp {number(rows.reduce((sum,row)=>sum+Number(row.total),0))}</strong></span><span>{new Set(rows.map(row=>row.order_no)).size} Pesanan</span></div>
-        <div className="stock-table-wrap"><ReportTable rows={rows}/></div>
-      </>}
+      <div className="sales-report-actions">
+        <button type="button" disabled={!ready||exporting} onClick={()=>void get('pdf')}>Unduh PDF</button>
+        <button type="button" className="primary" disabled={!ready||exporting} onClick={()=>void get('xls')}>Unduh Excel</button>
+      </div>
     </section>
-  </>;
+    <section className="panel sales-report-results" aria-labelledby="sales-report-title" aria-busy={valid&&loading}>
+      <header className="sales-report-heading">
+        <div>
+          <h1 id="sales-report-title">Laporan Keuangan</h1>
+          {period&&<p>{period}</p>}
+        </div>
+        {ready&&<dl className="sales-report-summary">
+          <div><dt>Total Penjualan</dt><dd>Rp {number(totalSales)}</dd></div>
+          <div><dt>Pesanan</dt><dd>{number(orderCount)}</dd></div>
+        </dl>}
+      </header>
+      {!valid&&<p className="sales-report-message" role="alert">Periksa bulan awal dan akhir.</p>}
+      {error&&<p className="form-error" role="alert">{error}</p>}
+      {valid&&loading&&<p className="sales-report-message" role="status">Memuat laporan…</p>}
+      {ready&&(rows.length
+        ? <div className="sales-report-table" role="region" aria-label="Tabel penjualan" tabIndex={0}><ReportTable rows={rows}/></div>
+        : <p className="sales-report-message" role="status">Tidak ada transaksi pada periode ini.</p>)}
+    </section>
+  </div>;
 }

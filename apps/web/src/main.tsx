@@ -5,4 +5,6 @@ import './styles.css';
 import './app-theme.css';
 import './buyer-catalog.css';
 import './stock-product-editor.css';
+import './sales-report.css';
+import './partner-directory.css';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
