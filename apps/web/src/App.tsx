@@ -1,6 +1,6 @@
 import {ProductImage} from './ProductImage';
 import { memo,useCallback,useEffect,useMemo,useRef,useState,type CSSProperties,type FormEvent } from 'react';
-import { Boxes,Building2,ClipboardCheck,Eye,EyeOff,FileDown,History,LayoutDashboard,List,LogOut,Menu,PackagePlus,Plus,ShoppingBasket,Users,X } from 'lucide-react';
+import { Boxes,Building2,ClipboardCheck,Eye,EyeOff,FileDown,History,LayoutDashboard,List,LogOut,Menu,PackagePlus,Plus,ShoppingBasket,SquarePen,Users,X } from 'lucide-react';
 import { api,download,session,type User } from './api';
 import { Landing } from './Landing';
 import { IosGuide } from './IosGuide';
@@ -155,24 +155,36 @@ export function Inventory({catalog,vendors,reload,notify,message}:{catalog:Catal
       {stockedCatalog.length ? <div className="stock-table-wrap">
         <table className="stock-table">
           <thead><tr>
-            {['Produk','Harga Jual','Koperasi','Vendor','Total Stok','Aksi'].map(label=><th key={label} scope="col">{label}</th>)}
+            <th scope="col">Produk</th>
+            <th scope="col" className="stock-desktop-column">Harga Jual</th>
+            <th scope="col" className="stock-desktop-column">Koperasi</th>
+            <th scope="col" className="stock-desktop-column">Vendor</th>
+            <th scope="col" className="stock-source-column">Sumber</th>
+            <th scope="col" className="stock-total-column"><span className="stock-desktop-label">Total </span>Stok</th>
+            <th scope="col" className="stock-edit-column" aria-label="Aksi"><span className="stock-desktop-label">Aksi</span></th>
           </tr></thead>
-          <tbody>{stockedCatalog.map(product=><tr key={product.id}>
-            <td><div className="stock-product-cell">
-              {product.image&&<div className="stock-product-thumb"><ProductImage src={product.image} alt="" loading="lazy"/></div>}
-              <div className="stock-product-info"><strong>{product.name}</strong><small>{product.category} · {product.priceUnit}</small></div>
-            </div></td>
-            <td data-label="Harga jual">{money(Number(product.salePrice))}</td>
-            <td data-label="Koperasi">{Number(product.cooperativeStock).toLocaleString('id-ID')} {product.priceUnit}</td>
-            <td data-label="Vendor">{Number(product.vendorStock).toLocaleString('id-ID')} {product.priceUnit}</td>
-            <td data-label="Total stok"><strong>{Number(product.availableStock).toLocaleString('id-ID')} {product.priceUnit}</strong></td>
-            <td data-label="Aksi"><button type="button" aria-label={`Edit Produk & Stok ${product.name}`} onClick={()=>setEditingStock(product)}>Edit</button></td>
-          </tr>)}</tbody>
+          <tbody>{stockedCatalog.map(product=>{
+            const cooperativeStock=Number(product.cooperativeStock);
+            const vendorStock=Number(product.vendorStock);
+            const sources: string[]=[];
+            if(cooperativeStock>0)sources.push('Koperasi');
+            if(vendorStock>0)sources.push('Vendor');
+
+            return <tr key={product.id}>
+              <td><div className="stock-product-cell">
+                <div className="stock-product-thumb">{product.image&&<ProductImage src={product.image} alt="" loading="lazy"/>}</div>
+                <div className="stock-product-info"><strong>{product.name}</strong><small className="stock-desktop-label">{product.category} · {product.priceUnit}</small></div>
+              </div></td>
+              <td className="stock-desktop-column">{money(Number(product.salePrice))}</td>
+              <td className="stock-desktop-column">{cooperativeStock.toLocaleString('id-ID')} {product.priceUnit}</td>
+              <td className="stock-desktop-column">{vendorStock.toLocaleString('id-ID')} {product.priceUnit}</td>
+              <td className="stock-source-column">{sources.length?sources.map(source=><span key={source}>{source}</span>):'—'}</td>
+              <td className="stock-total-column"><strong>{Number(product.availableStock).toLocaleString('id-ID')} {product.priceUnit}</strong></td>
+              <td className="stock-edit-column"><button type="button" aria-label={`Edit Produk & Stok ${product.name}`} onClick={()=>setEditingStock(product)}><span className="stock-desktop-label">Edit</span><SquarePen className="stock-edit-icon" size={16} strokeWidth={1.75} aria-hidden="true"/></button></td>
+            </tr>;
+          })}</tbody>
         </table>
-      </div> : <div className="stock-empty">
-        <strong>Belum ada stok</strong>
-        <span>Gunakan tombol Tambah stok untuk mencatat persediaan pertama.</span>
-      </div>}
+      </div> : <div className="stock-empty"><strong>Belum ada stok</strong></div>}
     </section>
 {editingStock&&<StockEditor product={editingStock} onClose={()=>setEditingStock(null)} onSaved={async(action)=>{try{await reload();notify(action==='deleted'?'Produk berhasil dihapus dari katalog Anda.':'Produk dan stok berhasil diperbarui.')}catch{notify(action==='deleted'?'Produk sudah dihapus, tetapi daftar belum dapat diperbarui. Muat ulang halaman.':'Perubahan sudah tersimpan, tetapi daftar belum dapat diperbarui. Muat ulang halaman.')}}}/>}
     {modalOpen&&<div className="modal-backdrop stock-modal-backdrop"><section className="modal-card stock-modal" role="dialog" aria-modal="true" aria-labelledby="stock-modal-title"><header><h2 id="stock-modal-title">Tambah stok</h2><button type="button" aria-label="Tutup" onClick={close}><X size={19}/></button></header><form className="stock-modal-form" onSubmit={addStock}><div className="stock-form-fields">

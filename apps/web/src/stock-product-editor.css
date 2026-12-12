@@ -22,68 +22,204 @@
 .app-shell .stock-list-panel .stock-table td small{font-size:12px;line-height:1.5}
 .stock-product-thumb{flex:0 0 36px;width:36px;height:36px;border-radius:6px;overflow:hidden}
 .stock-product-thumb img{width:100%;height:100%;object-fit:cover}
-.app-shell .stock-list-panel td[data-label="Aksi"] button{min-width:44px;min-height:44px;padding:8px 10px;border-color:transparent;font-size:13px;color:#245d7c;background:transparent;box-shadow:none}
-.app-shell .stock-list-panel td[data-label="Aksi"] button:hover{background:#edf5fa}
+.stock-product-thumb:empty,.stock-source-column,.stock-edit-icon{display:none}
+.app-shell .stock-list-panel .stock-edit-column button{min-width:44px;min-height:44px;padding:8px 10px;border-color:transparent;font-size:13px;color:#245d7c;background:transparent;box-shadow:none}
+.app-shell .stock-list-panel .stock-edit-column button:hover{background:#edf5fa}
 .app-shell .stock-list-panel .stock-empty{min-height:112px;padding:16px}
-.app-shell .stock-editor{width:min(660px,100%);border-radius:18px}
+.app-shell .stock-editor {
+  --stock-editor-gutter: 24px;
+  --stock-number-width: clamp(6.75rem, 37%, 9.5rem);
+  width: min(540px,100%);
+  border-radius: 18px;
+  background: #fff;
+}
 .app-shell .stock-editor>form{flex:1;min-height:0;overflow:hidden}
 .app-shell .stock-editor>header,.app-shell .stock-editor footer{flex-shrink:0}
 .stock-editor-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
-.app-shell .stock-editor .account-editor-fields{min-height:0;overflow:visible}
-.app-shell .stock-editor>header{padding:18px 24px;background:#f5f9fc}
-.app-shell .stock-editor>header h2{font-size:18px;line-height:1.4}
-.app-shell .stock-editor>header p{line-height:1.5;overflow-wrap:anywhere}
-.app-shell .stock-editor .account-editor-fields{gap:20px;padding:20px 24px}
-.app-shell .stock-editor .account-section h3{margin:0 0 12px;font-size:14px}
-.stock-product-details{display:grid;gap:14px}
-.app-shell .stock-editor .stock-product-details h3{margin:0}
-.stock-product-fields{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
-.stock-price-input{position:relative;min-width:0}
-.stock-price-input>span{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--muted);pointer-events:none}
-.app-shell .stock-editor .stock-price-input input{padding-left:38px}
-.app-shell .stock-editor .photo-upload{min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:14px;background:#f5f9fc;border:1px dashed var(--line);border-radius:12px}
-.app-shell .stock-editor .photo-upload-preview{width:72px;height:72px;flex:0 0 72px;border-radius:10px;overflow:hidden}
-.app-shell .stock-editor .photo-upload-content{flex:1;min-width:180px}
-.app-shell .stock-editor .photo-upload-content>small{color:var(--muted);line-height:1.6;font-size:12px}
-.app-shell .stock-editor .photo-upload-actions{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
-.app-shell .stock-editor .photo-upload-actions button{min-height:44px;font-size:12px;padding:8px 12px}
-.app-shell .stock-editor .account-hint{margin:0 0 12px;line-height:1.6}
-.app-shell .stock-editor .stock-product-details>.account-hint{margin:0}
-.app-shell .stock-editor .stock-edit-batches{display:grid;gap:10px}
-.app-shell .stock-editor .stock-edit-batch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fbfdff}
+.app-shell .stock-editor .account-editor-fields {
+  min-height: 0;
+  overflow: visible;
+  gap: 18px;
+  padding: 18px var(--stock-editor-gutter) 12px;
+}
+.app-shell .stock-editor>header {
+  padding: 10px var(--stock-editor-gutter);
+  background: #fff;
+}
+.app-shell .stock-editor>header h2{font-size:18px;line-height:1.35;letter-spacing:-.02em}
+.app-shell .stock-editor>header button{min-height:44px;padding:0;color:#356c92}
+.stock-editor-status{margin:0;color:var(--ui-muted);font-size:13px}
+.stock-product-details {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--ui-line);
+}
+.app-shell .workspace>main .stock-editor .account-section input:not([type="file"]) {
+  min-height: 40px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #fff;
+}
+.app-shell .stock-editor :is(input,textarea):focus-visible {
+  outline: 1px solid #5088ae;
+  outline-offset: 1px;
+}
+.app-shell .stock-editor input.stock-product-name{width:100%;font-weight:600}
+.stock-price-row{display:flex;align-items:center;gap:10px;min-width:0}
+.stock-price-input{position:relative;flex:0 1 11.5rem;min-width:0}
+.stock-price-input>span{position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);color:var(--ui-muted);font-size:13px;line-height:1;pointer-events:none}
+.app-shell .workspace>main .stock-editor .account-section .stock-price-input input{padding-inline-start:32px}
+.stock-price-unit{max-width:38%;min-width:0;color:var(--ui-muted);font-size:13px;overflow-wrap:anywhere}
+.app-shell .stock-editor input[type="number"]{appearance:textfield}
+.app-shell .stock-editor input[type="number"]::-webkit-inner-spin-button,
+.app-shell .stock-editor input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.app-shell .stock-editor .photo-upload {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.app-shell .stock-editor .photo-upload-actions{gap:2px}
+.app-shell .stock-editor .photo-upload-actions button {
+  padding-inline: 8px;
+  border: 0;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+.app-shell .stock-editor .photo-upload-actions .photo-upload-pick{padding-inline-start:0}
+.app-shell .stock-editor .photo-upload-actions button:is(:hover,:active):not(:disabled){background:transparent}
+.app-shell .stock-editor .photo-upload-actions .photo-upload-remove{min-width:44px;color:var(--ui-muted)}
+.stock-available-section {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ui-line);
+}
+.stock-available-section>h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 4px;
+}
+.stock-available-section>h3 span{max-width:37%;color:var(--ui-muted);font-size:12px;font-weight:400;text-align:right;overflow-wrap:anywhere}
+.stock-available-section>.account-hint{margin:8px 0 0}
+.app-shell .stock-editor .stock-edit-batch {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) var(--stock-number-width);
+  align-items: center;
+  gap: 12px;
+  padding-block: 12px;
+}
+.stock-edit-batch+.stock-edit-batch {
+  border-top: 1px solid var(--ui-line);
+}
 .stock-edit-batch>div{display:grid;gap:4px;min-width:0}
-.stock-edit-batch strong{font-size:14px;overflow-wrap:anywhere}
-.stock-edit-batch small{font-size:12px;line-height:1.5;color:var(--muted)}
-.app-shell .stock-editor .stock-delete-section{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:18px;margin-top:0}
-.app-shell .stock-editor .stock-delete-section h3{margin:0 0 4px}
-.app-shell .stock-editor .stock-delete-section .account-hint{margin:0}
-.app-shell .stock-editor .stock-delete-button{color:#9b2538;border-color:#d9aeb6;background:transparent;min-height:44px;flex-shrink:0;box-shadow:none}
-.stock-delete-confirm{display:grid;gap:12px;width:100%;padding:14px;border:1px solid #ebcbd0;border-radius:10px;background:#fff7f8}
-.stock-delete-confirm>p{margin:0;font-size:13px;line-height:1.6;color:#71333e}
+.stock-edit-batch time{font-size:13px;font-weight:600}
+.stock-edit-batch small{font-size:12px;color:var(--ui-muted);overflow-wrap:anywhere}
+.app-shell .stock-editor .stock-edit-batch input{text-align:right;font-variant-numeric:tabular-nums}
+.stock-editor-options{display:grid;justify-items:center;gap:2px;margin-top:-10px}
+.stock-editor-note{width:100%}
+.stock-editor-note>summary {
+  min-height: 44px;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 12px 8px;
+  color: #356c92;
+  font-size: 13px;
+  text-align: center;
+  cursor: pointer;
+  list-style: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.stock-editor-note>summary::-webkit-details-marker{display:none}
+.stock-editor-note textarea{display:block}
+.app-shell .stock-editor .stock-delete-button{min-height:44px;color:#9b2538;border-color:transparent;background:transparent;box-shadow:none}
+.stock-delete-confirm{width:100%;display:grid;gap:8px;padding:12px;border:1px solid #ebcbd0;border-radius:10px;background:#fff7f8}
+.stock-delete-confirm>h3{margin:0;font-size:14px;overflow-wrap:anywhere}
+.stock-delete-confirm>p{margin:0;font-size:13px;line-height:1.5;color:#71333e}
 .stock-delete-confirm>div{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px}
 .app-shell .stock-editor .stock-delete-final{background:#9b2538;color:#fff;border-color:#9b2538}
-.app-shell .stock-editor footer{padding:14px 24px;background:#f8fbfd}
+.app-shell .stock-editor>form>footer {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 12px var(--stock-editor-gutter);
+  background: #f8fbfd;
+}
+.app-shell .stock-editor>form>footer .primary{min-width:128px;font-weight:600}
 @media(max-width:1000px) and (min-width:761px){
   .app-shell .stock-list-panel .stock-table{min-width:0}
   .app-shell .stock-list-panel .stock-table :is(td,th){padding-inline:8px}
 }
 @media(max-width:760px){
-  .app-shell.role-admin[data-page="inventory"] .workspace>main .stock-list-panel{padding:14px 16px}
-  .app-shell .stock-list-panel .panel-heading{align-items:flex-start;margin-bottom:16px}
-  .app-shell .stock-list-panel .stock-table{min-width:0;table-layout:auto}
-  .app-shell .stock-list-panel .stock-table tbody{gap:12px}
-  .app-shell .stock-list-panel .stock-table tr{padding:14px 0;gap:12px;border:0;border-top:1px solid var(--ui-line);border-radius:0;background:transparent}
-  .app-shell .stock-list-panel .stock-table td{display:grid;padding:0;font-size:13px}
-  .app-shell .stock-list-panel .stock-table td:first-child{display:block;padding-bottom:0;border-bottom:0}
-  .app-shell .stock-list-panel .stock-table td[data-label="Aksi"]{grid-column:2;border:0;padding:0;justify-items:end;align-items:end}
-  .app-shell .stock-list-panel .stock-table td[data-label="Aksi"] button{width:auto}
-  .app-shell .stock-editor>header{padding:16px}
-  .app-shell .stock-editor .account-editor-fields{padding:16px;gap:18px}
-  .app-shell .stock-editor footer{padding:12px 16px}
+  .app-shell.role-admin[data-page="inventory"] .workspace>main .stock-list-panel {
+    padding: 12px 12px 4px;
+  }
+  .app-shell .workspace>main .stock-list-panel>.panel-heading {
+    gap: 6px 12px;
+    margin-bottom: 8px;
+  }
+  .app-shell .stock-list-panel .stock-table{min-width:0}
+  .app-shell .stock-list-panel :is(.stock-desktop-column,.stock-desktop-label){display:none}
+  .app-shell .stock-list-panel :is(.stock-source-column,.stock-edit-icon){display:revert}
+  .app-shell .stock-list-panel .stock-table :is(th,td) {
+    padding: 8px 4px;
+    line-height: 1.4;
+    border-bottom: 1px solid var(--ui-line);
+  }
+  .app-shell .stock-list-panel .stock-table tbody td {
+    padding-block: 14px;
+  }
+  .app-shell .stock-list-panel .stock-table th {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ui-muted);
+    background: transparent;
+  }
+  .app-shell .stock-list-panel .stock-table :is(th,td):first-child {
+    width: auto;
+    padding-left: 0;
+  }
+  .app-shell .stock-list-panel .stock-table th.stock-source-column{width:22%}
+  .app-shell .stock-list-panel .stock-table th.stock-total-column{width:23%}
+  .app-shell .stock-list-panel .stock-table :is(th,td).stock-total-column{text-align:right}
+  .app-shell .stock-list-panel .stock-table td.stock-source-column {
+    font-size: 12px;
+    color: var(--ui-muted);
+  }
+  .stock-source-column>span{display:block}
+  .app-shell .stock-list-panel .stock-table td.stock-total-column{font-size:12px}
+  .app-shell .stock-list-panel .stock-table :is(th,td).stock-edit-column {
+    width: 44px;
+    padding: 0;
+    text-align: center;
+  }
+  .app-shell .stock-list-panel .stock-table tbody tr:last-child td{border-bottom:0}
+  .app-shell .stock-list-panel .stock-edit-column button {
+    display: inline-grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    color: #6292b2;
+  }
+  .app-shell .stock-list-panel .stock-edit-column button:is(:hover,:active) {
+    background: transparent;
+    color: #3c7195;
+  }
+  .stock-product-cell{gap:8px}
+  .stock-product-thumb {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+  }
+  .stock-product-thumb:empty {
+    display: block;
+    background: #f1f6fa;
+  }
+  .app-shell .stock-editor{--stock-editor-gutter:16px}
+  .app-shell .stock-editor>form>footer .primary{flex:1}
 }
-@media(max-width:480px){
-  .stock-product-fields{grid-template-columns:1fr}
-  .app-shell .stock-editor .stock-edit-batch{grid-template-columns:1fr;gap:12px}
-  .app-shell .stock-editor .stock-delete-section{align-items:flex-start;flex-direction:column;gap:12px}
-  .stock-delete-confirm>div>button{flex:1 1 120px}
+@media(max-width:350px){
+  .app-shell .stock-editor{--stock-editor-gutter:14px}
 }

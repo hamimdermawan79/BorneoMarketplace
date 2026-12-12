@@ -132,11 +132,6 @@ html:has(.app-shell) { scrollbar-gutter: stable }
 .app-shell :is(.modal-card,.account-editor) button { border-radius: 10px }
 .app-shell .workspace>main button:has(>svg) { display: inline-flex; align-items: center; justify-content: center; gap: 8px }
 .app-shell .workspace>main button>svg { flex-shrink: 0 }
-.app-shell .stock-edit-batches { display: grid; gap: 0 }
-.app-shell .stock-edit-batch { display: grid; grid-template-columns: minmax(0,1fr) minmax(150px,.8fr); gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--ui-line) }
-.app-shell .stock-edit-batch>div { display: grid; gap: 4px; min-width: 0 }
-.app-shell .stock-edit-batch strong { font-size: 13px; overflow-wrap: anywhere }
-.app-shell .stock-edit-batch small { font-size: 12px; color: var(--ui-muted); line-height: 1.5 }
 .app-shell .admin-kitchen-day { min-width: 0; border: 1px solid var(--ui-line); border-radius: 16px; background: rgba(249,253,255,.8) }
 .app-shell .admin-kitchen-day>header { padding: 12px 14px; gap: 10px; border-radius: 15px 15px 0 0; background: linear-gradient(120deg,#f2f9fd,#eaf4fa); border-color: var(--ui-line) }
 .app-shell .admin-kitchen-day .kitchen-title { min-width: 0; gap: 8px }
@@ -548,9 +543,6 @@ html:has(.app-shell) { scrollbar-gutter: stable }
   }
   .app-shell .workspace>main .dashboard-content-sheet :is(.dashboard-section,.activity-panel,.requests-panel,.management-table-panel,.pipeline-panel,.recent-audit) { padding: 18px 16px }
   .app-shell .workspace>main .panel-heading h2 { font-size: 15px }
-  .app-shell .stock-edit-batch { grid-template-columns: minmax(0,1fr); gap: 12px }
-  .app-shell .stock-editor footer { grid-template-columns: repeat(2,minmax(0,1fr)) }
-  .app-shell .stock-editor footer:has(button:nth-child(3)) .primary { grid-column: 1/-1 }
   .app-shell .stock-table td[data-label="Aksi"] { grid-column: 1/-1; padding-top: 12px; border-top: 1px solid var(--ui-line) }
   .app-shell .stock-table td[data-label="Aksi"]::before { display: none }
   .app-shell .stock-table td[data-label="Aksi"] button { min-height: 44px; width: 100% }
